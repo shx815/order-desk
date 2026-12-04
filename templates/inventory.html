@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+<h1>Inventory</h1>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Product</th><th scope="col">SKU</th><th scope="col" class="number">Unit price</th><th scope="col" class="number">Available</th></tr></thead>
+  <tbody>
+    {% for product in products %}
+      <tr><th scope="row">{{ product.name }}</th><td class="muted">{{ product.sku }}</td><td class="number">{{ product.price_cents|money }}</td><td class="number"><span class="pill {{ 'cancelled' if not product.stock else 'pending' if product.stock <= 5 else 'shipped' }}">{{ product.stock }}</span></td></tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

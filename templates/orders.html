@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1>Orders</h1>
+<form class="fields" method="get" action="{{ url_for('order_list') }}">
+  <label>Customer
+    <select name="customer">
+      <option value="">All customers</option>
+      {% for customer in customers %}
+        <option value="{{ customer.id }}" {% if request.args.get('customer') == customer.id|string %}selected{% endif %}>{{ customer.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>From (UTC)<input type="date" name="start" value="{{ request.args.get('start', '') }}"></label>
+  <label>Through (UTC)<input type="date" name="end" value="{{ request.args.get('end', '') }}"></label>
+  <button>Filter</button><a href="{{ url_for('order_list') }}">Clear</a>
+</form>
+<p class="muted">Showing up to 20 most recent matching orders.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Created (UTC)</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr><th scope="row"><a href="{{ url_for('order_detail', order_id=row.id) }}">#{{ row.id }}</a></th><td>{{ row.customer }}</td><td>{{ row.created_at[:19]|replace('T', ' ') }}</td><td><span class="pill {{ row.status }}">{{ row.status|capitalize }}</span></td></tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No matching orders.</td></tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

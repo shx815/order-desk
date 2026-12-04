@@ -1,0 +1,36 @@
+:root { font-family: "Instrument Sans", system-ui, sans-serif; color: #182823; background: #f4f6f1; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+nav { background: #132e27; color: #fff; display: flex; align-items: center; gap: 1.4rem; padding: 1rem max(1rem, calc((100% - 960px) / 2)); flex-wrap: wrap; }
+nav a { color: #dbebe0; text-decoration: none; }
+nav a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+nav .brand { color: #fff; font-size: 1.22rem; font-weight: 750; margin-right: auto; }
+nav .button { background: #d9edaa; color: #173023; }
+main { max-width: 992px; padding: 2.7rem 1rem 4rem; margin: 0 auto; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.05em; margin: 0 0 1.3rem; }
+a { color: #155c49; font-weight: 650; }
+.table-wrap { overflow-x: auto; border: 1px solid #d8e1d8; border-radius: .7rem; margin: 1rem 0; background: white; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .9rem 1rem; border-bottom: 1px solid #e1e8df; }
+thead, tfoot { background: #eaf0e7; }
+tbody tr:last-child td, tbody tr:last-child th, tfoot th, tfoot td { border-bottom: 0; }
+tfoot { font-weight: 750; }
+small { display: block; font-weight: 400; }
+small, .muted { color: #4d6458; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: .25rem .65rem; border-radius: 2rem; font-size: .88rem; font-weight: 650; white-space: nowrap; }
+.pending { background: #faecd1; color: #684600; }
+.shipped { background: #dcf1df; color: #215532; }
+.cancelled { background: #f8e3e1; color: #802e2d; }
+.fields, .actions, .heading { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.fields { align-items: end; }
+.heading { margin-top: 1rem; }
+.heading h1 { margin: 0; }
+.fields label { display: grid; gap: .3rem; font-weight: 600; }
+input, select, button, .button { border-radius: .4rem; padding: .55rem .75rem; font: inherit; }
+input, select { background: white; color: inherit; border: 1px solid #a9b8ae; }
+input[type=number] { width: 6rem; }
+button, .button { border: 1px solid transparent; background: #17513e; color: white; font-weight: 670; cursor: pointer; }
+.secondary { background: white; color: #802e2d; border-color: #d6a8a7; }
+.notice { padding: .8rem 1rem; background: #dcf1df; border-radius: .4rem; }
+.error { background: #f8e3e1; color: #802e2d; }

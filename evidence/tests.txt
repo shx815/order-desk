@@ -1,0 +1,11 @@
+test_browser_creates_order_and_history_preserves_price (test_orders.OrderTests) ... ok
+test_cancel_restores_inventory_once (test_orders.OrderTests) ... ok
+test_insufficient_second_item_rolls_back_everything (test_orders.OrderTests) ... ok
+test_missing_form_token_is_rejected (test_orders.OrderTests) ... ok
+test_parallel_orders_do_not_oversell (test_orders.OrderTests) ... ok
+test_shipped_order_cannot_be_cancelled (test_orders.OrderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.060s
+
+OK

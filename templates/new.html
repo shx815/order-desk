@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}New order{% endblock %}
+{% block content %}
+<h1>New order</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="fields"><label>Customer
+    <select name="customer" required>
+      <option value="">Choose a customer</option>
+      {% for customer in customers %}
+        <option value="{{ customer.id }}" {% if request.form.get('customer') == customer.id|string %}selected{% endif %}>{{ customer.name }}</option>
+      {% endfor %}
+    </select>
+  </label></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Product</th><th scope="col" class="number">Unit price</th><th scope="col" class="number">Available</th><th scope="col" class="number">Quantity</th></tr></thead>
+    <tbody>
+      {% for product in products %}
+        <tr><th scope="row">{{ product.name }} <small>{{ product.sku }}</small></th><td class="number">{{ product.price_cents|money }}</td><td class="number">{{ product.stock }}</td>
+          <td class="number"><input aria-label="{{ product.name }} quantity" name="qty_{{ product.id }}" type="number" min="0" max="999999" step="1" placeholder="0" value="{{ request.form.get('qty_' ~ product.id, '') }}"></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  <div class="actions"><button>Create order</button></div>
+</form>
+{% endblock %}

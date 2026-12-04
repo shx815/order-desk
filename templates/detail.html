@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('order_list') }}">← Orders</a>
+<div class="heading"><h1>Order #{{ order.id }}</h1><span class="pill {{ order.status }}">{{ order.status|capitalize }}</span></div>
+<p class="muted">{{ order.customer }} · {{ order.created_at[:19]|replace('T', ' ') }} UTC</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Product</th><th scope="col" class="number">Quantity</th><th scope="col" class="number">Unit price</th><th scope="col" class="number">Subtotal</th></tr></thead>
+  <tbody>
+    {% for item in items %}
+      <tr><th scope="row">{{ item.name }} <small>{{ item.sku }}</small></th><td class="number">{{ item.quantity }}</td><td class="number">{{ item.unit_price_cents|money }}</td><td class="number">{{ item.subtotal|money }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><th scope="row" colspan="3">Total</th><td class="number">{{ total|money }}</td></tr></tfoot>
+</table></div>
+{% if order.status == 'pending' %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('update_order', order_id=order.id, action='ship') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Mark shipped</button></form>
+    <form method="post" action="{{ url_for('update_order', order_id=order.id, action='cancel') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">Cancel order</button></form>
+  </div>
+{% endif %}
+{% endblock %}
